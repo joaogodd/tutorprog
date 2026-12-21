@@ -14,10 +14,10 @@ int main(void)
     assert(responder(&s, 2) == ACERTO);
     assert(s.etapa == 1 && s.pontos == 0 && s.erros == 0);
     puts("U03 OK - recuperação avança sem ponto");
-    assert(responder(&s, 3) == ACERTO && s.pontos == 1);
-    assert(responder(&s, 1) == ACERTO && s.pontos == 2 && s.etapa == TOTAL);
+    assert(responder(&s, 2) == ACERTO && s.pontos == 1);
+    assert(responder(&s, 1) == ACERTO && s.pontos == 2 && s.etapa == DESAFIOS);
     puts("U04 OK - acertos seguintes pontuam individualmente");
-    assert(responder(&s, 1) == FIM && s.etapa == TOTAL && s.pontos == 2);
+    assert(responder(&s, 1) == FIM && s.etapa == DESAFIOS && s.pontos == 2);
     puts("U05 OK - sessão concluída preserva o resultado");
     return 0;
 }
