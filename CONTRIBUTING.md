@@ -20,7 +20,7 @@
 | `main` | Somente versões publicadas (releases com tag `vX.Y.Z`) |
 | `develop` | Integração contínua; é a branch padrão do repositório |
 | `feature/<assunto>` | Nova funcionalidade, criada a partir de `develop` |
-| `fix/<assunto>` | Correção de defeito registrado em issue |
+| `fix/<assunto>` | Correção de defeito registrado em issue | 
 | `test/<assunto>`, `docs/<assunto>` | Testes ou documentação |
 
 Ninguém envia commit direto para `develop` ou `main`: toda mudança entra por Pull Request.
