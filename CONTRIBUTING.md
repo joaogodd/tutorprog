@@ -29,14 +29,14 @@ Ninguém envia commit direto para `develop` ou `main`: toda mudança entra por P
 
 Formato `tipo: descrição no imperativo`. Tipos: `feat`, `fix`, `test`, `refactor`, `docs`, `ci`, `chore`.
 Exemplo: `feat: adiciona motor de tutoria com pista e pontuação`.
-
 ## 4. Pull Requests e revisão por pares
 
 1. Toda tarefa nasce de uma **issue** com critério de aceite.
 2. O PR aponta para `develop`, cita a issue (`Resolve #N`) e preenche o checklist do modelo.
-3. **Pelo menos 1 aprovação de outro integrante** é obrigatória (regra de proteção da branch).
+3. A `develop` é protegida: **nada entra sem Pull Request** (regra de proteção da branch).
 4. O CI (`make check`) precisa estar verde antes do merge.
-5. Depois do merge, a branch é apagada.
+5. Cada PR recebe a **revisão de outro integrante**, registrada como comentário no próprio PR; um problema apontado na revisão vira issue.
+6. Depois do merge, a branch é apagada.
 
 ## 5. Versões
 
