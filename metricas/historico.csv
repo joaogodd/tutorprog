@@ -1,0 +1,2 @@
+versao,nloc,funcoes,ccn_medio,ccn_max,funcoes_acima_10,cobertura_linhas,cobertura_desvios,alertas_estaticos,defeitos,defeitos_por_kloc
+v0.4,60,2,8.50,11,1,100.00,90.62,0,0,0.0
