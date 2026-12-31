@@ -24,6 +24,13 @@ const Modulo modulos[TOTAL_MODULOS] = {
          "Procure o laço que testa a condição no final.", "O do-while executa o corpo e só depois testa a condição.", 3}}}
 };
 
+int iniciar_modulo(Sessao *sessao, int numero)
+{
+    if (numero < 1 || numero > TOTAL_MODULOS) return 0;
+    *sessao = (Sessao){.modulo = numero - 1};
+    return 1;
+}
+
 Resultado responder(Sessao *sessao, int alternativa)
 {
     if (sessao->etapa >= DESAFIOS) return FIM;

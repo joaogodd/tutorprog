@@ -4,7 +4,7 @@ SOURCES = src/main.c src/tutor.c
 CPPCHECK = cppcheck --enable=warning,style,performance,portability --std=c11 \
            --inline-suppr --error-exitcode=1 --quiet -Isrc
 
-.PHONY: all test check analyze metricas clean
+.PHONY: all test check analyze complexidade metricas clean
 
 all: build/tutor
 
@@ -20,8 +20,12 @@ analyze: | build
 	$(CC) $(FLAGS) -fanalyzer $(SOURCES) -o build/analisado
 	$(CPPCHECK) src/
 
+# Limite de complexidade ciclomática por função (ativado após a refatoração da v0.6)
+complexidade:
+	lizard -C 10 -w src/
+
 # Testes unitários + aceitação com medição de cobertura (gcov)
-check: all analyze | build
+check: all analyze complexidade | build
 	rm -f build/*.gcda
 	$(CC) $(FLAGS) --coverage -c src/tutor.c -o build/tutor.o
 	$(CC) $(FLAGS) --coverage -c src/main.c -o build/main.o
