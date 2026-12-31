@@ -4,7 +4,7 @@ SOURCES = src/main.c src/tutor.c
 CPPCHECK = cppcheck --enable=warning,style,performance,portability --std=c11 \
            --inline-suppr --error-exitcode=1 --quiet -Isrc
 
-.PHONY: all test check analyze complexidade metricas clean
+.PHONY: all test check analyze complexidade metricas hash clean
 
 all: build/tutor
 
@@ -34,6 +34,10 @@ check: all analyze complexidade | build
 	$(CC) --coverage build/main.o build/tutor.o -o build/tutor-instrumentado
 	TUTOR_BIN=./build/tutor-instrumentado python3 tests/aceitacao.py
 	gcov -b -n build/main.gcno build/tutor.gcno
+
+# Resumo digital (hash) para o registro no INPI
+hash:
+	bash scripts/gerar_hash.sh
 
 # Painel de qualidade: uso -> make metricas VERSAO=v0.4 DEFEITOS=0
 metricas:
