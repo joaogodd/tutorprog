@@ -1,3 +1,6 @@
+gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -Isrc -fanalyzer src/main.c src/tutor.c -o build/analisado
+cppcheck --enable=warning,style,performance,portability --std=c11 --inline-suppr --error-exitcode=1 --quiet -Isrc src/
+lizard -C 10 -w src/
 rm -f build/*.gcda
 gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -Isrc --coverage -c src/tutor.c -o build/tutor.o
 gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -Isrc --coverage -c src/main.c -o build/main.o
@@ -8,26 +11,33 @@ U02 OK - erros repetidos mantêm o desafio
 U03 OK - recuperação avança sem ponto
 U04 OK - acertos seguintes pontuam individualmente
 U05 OK - sessão concluída preserva o resultado
+U06 OK - módulo inexistente é recusado sem alterar a sessão (issue: módulo 4)
+U07 OK - novo módulo começa com placar zerado (issue: placar acumulado)
+U08 OK - todos os gabaritos são alternativas válidas e pontuam
 gcc --coverage build/main.o build/tutor.o -o build/tutor-instrumentado
 TUTOR_BIN=./build/tutor-instrumentado python3 tests/aceitacao.py
 test_a01_primeira_tentativa (__main__.Jornada.test_a01_primeira_tentativa) ... ok
 test_a02_recuperacao (__main__.Jornada.test_a02_recuperacao) ... ok
+test_a03_dois_modulos (__main__.Jornada.test_a03_dois_modulos) ... ok
 test_r01_interrupcao (__main__.Jornada.test_r01_interrupcao) ... ok
 test_r02_entrada_longa (__main__.Jornada.test_r02_entrada_longa) ... ok
+test_r03_modulo_inexistente (__main__.Jornada.test_r03_modulo_inexistente) ... ok
+test_r04_interrupcao_no_meio_do_modulo (__main__.Jornada.test_r04_interrupcao_no_meio_do_modulo) ... ok
+test_r05_entradas_de_borda (__main__.Jornada.test_r05_entradas_de_borda) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 0.006s
+Ran 8 tests in 0.012s
 
 OK
 gcov -b -n build/main.gcno build/tutor.gcno
 File 'src/main.c'
-Lines executed:100.00% of 22
-Branches executed:100.00% of 22
-Taken at least once:86.36% of 22
-Calls executed:100.00% of 13
+Lines executed:100.00% of 46
+Branches executed:100.00% of 32
+Taken at least once:100.00% of 32
+Calls executed:100.00% of 26
 File 'src/tutor.c'
-Lines executed:100.00% of 10
-Branches executed:100.00% of 10
-Taken at least once:100.00% of 10
+Lines executed:100.00% of 14
+Branches executed:100.00% of 14
+Taken at least once:100.00% of 14
 No calls
-Lines executed:100.00% of 32
+Lines executed:100.00% of 60
