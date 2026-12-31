@@ -1,0 +1,11 @@
+TutorProg v1.0.0 - resumo digital do código-fonte
+Arquivo de entrada: codigo_fonte_tutorprog_v1.0.0.tar (10240 bytes)
+Conteúdo: src/main.c src/tutor.c src/tutor.h 
+
+SHA-256: 18b4660597b75827ee6bb18e265751557f45ccbee5a4ab14baf756e7dddd4363
+SHA-512: 9e767413f204d101e85e66fd9fa50105366b27237916e0a5db2d4a10de62f4bb4fb8edc292e7c5fe302b0511170b7babae52c52ad7548a8d887a4993fd58b571
+
+Hash individual de cada arquivo (conferência):
+92fc2f9201ef6aaea7bf4dd4cb82f9054f2a92cb6cc9e0bafd411bee5177fdfb  src/main.c
+d073fb5a6f9af6b32d37366daf79a62d8d5a724bc6f2ceedfc6c1d3b384a251e  src/tutor.c
+e9d105abaa5c4c43801d49b1c0dd51f04c7cfaf29875985c66812e4ce971847e  src/tutor.h
